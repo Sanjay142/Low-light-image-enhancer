@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Low Light Image Enhancer</title>
+</head>
+
+<body style="text-align:center; font-family:Arial; background:#f2f2f2;">
+
+<h2>Low Light Image Enhancer</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" required>
+    <br><br>
+    <button type="submit">Enhance Image</button>
+</form>
+
+{% if input_img %}
+    <h3>Input Image</h3>
+    <img src="{{ url_for('static', filename=input_img) }}" width="300">
+
+    <h3>Enhanced Image</h3>
+    <img src="{{ url_for('static', filename=output_img) }}" width="300">
+{% endif %}
+
+</body>
+</html>
